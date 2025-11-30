@@ -1,10 +1,32 @@
-// TODO: Implement the addTask function
 function addTask() {
-    // 1. Get the input value from the text box
-    // 2. Validate the input (not empty)
-    // 3. Create a new list item (li) with task text
-    // 4. Add complete and remove buttons to each task
-    // 5. Add the new item to the task list (ul)
-    // 6. Clear the input field
-    // Your code goes here
+    const input = document.getElementById('taskInput');
+    const taskText = input.value.trim();
+
+    if (taskText === '') return;
+
+    const taskList = document.getElementById('taskList');
+    const li = document.createElement('li');
+
+    const span = document.createElement('span');
+    span.textContent = taskText;
+
+    const completeBtn = document.createElement('button');
+    completeBtn.textContent = '✓';
+    completeBtn.onclick = () => {
+        span.classList.toggle('completed');
+    };
+
+    const removeBtn = document.createElement('button');
+    removeBtn.textContent = 'Remove';
+    removeBtn.classList.add('remove-btn');
+    removeBtn.onclick = () => {
+        li.remove();
+    };
+
+    li.appendChild(completeBtn);
+    li.appendChild(span);
+    li.appendChild(removeBtn);
+
+    taskList.appendChild(li);
+    input.value = '';
 }
